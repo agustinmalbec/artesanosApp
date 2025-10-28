@@ -1,0 +1,81 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h1 class="text-center mb-4">Crea un evento</h1>
+            <form method="POST" action="/events" class="p-4 border rounded shadow-sm bg-light">
+                <input type="hidden" name="owner" value="{{userId}}">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Título</label>
+                    <input type="text" class="form-control" id="title" name="title" required />
+                </div>
+                <div class="mb-3">
+                    <label for="date" class="form-label">Fecha</label>
+                    <input type="date" class="form-control" id="date" name="date" required />
+                </div>
+                <div class="mb-3">
+                    <label for="type" class="form-label">Tipo</label>
+                    <select name="type" id="type" class="form-select">
+                        <option value="feria">Feria</option>
+                        <option value="expo">Exposicion</option>
+                        <option value="taller">Taller</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="places" class="form-label">Cupos maximos</label>
+                    <input type="number" class="form-control" id="places" name="places" required />
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Crear evento</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6">
+            <h1 class="text-center mb-4">Eventos</h1>
+            {{#if events.length}}
+            <ul class="list-group">
+                {{#each events}}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <a href="/events/{{this.id}}" class="text-decoration-none">({{this.type}}) {{this.title}}</a>
+                    <P>Fecha: {{this.date}}</P>
+                    {{#if this.assist}}
+
+                    <span class="badge bg-success">Inscripto</span>
+                    {{else}}
+                    {{#if (compare this.places this.users)}}
+
+                    <span class="badge bg-danger">Cupos llenos</span>
+                    {{else}}
+                    <form action="/events/{{this.id}}" method="post">
+                        <button type="submit" class="btn btn-primary btn-sm">Inscribirse</button>
+                    </form>
+                    {{/if}}
+                    {{/if}}
+                </li>
+                {{/each}}
+            </ul>
+            {{else}}
+            <p class="text-muted text-center">Todavía no tienes álbumes.</p>
+            {{/if}}
+        </div>
+    </div>
+</div>
+<button
+    class="btn btn-danger position-fixed bottom-0 end-0 m-4 shadow rounded-circle d-flex align-items-center justify-content-center"
+    style="width: 60px; height: 60px; z-index: 1050;" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNotif">
+    <span class="fs-5 fw-bold" id="counter"></span>
+</button>
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNotif" aria-labelledby="offcanvasNotifLabel">
+    <div class="offcanvas-header">
+        <h3>Notificaciones</h3>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <ul class="list-group" id="commentsContainer">
+        </ul>
+        <ul class="list-group" id="friendsContainer">
+        </ul>
+    </div>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/websocket.js"></script>

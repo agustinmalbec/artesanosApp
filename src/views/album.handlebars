@@ -1,0 +1,77 @@
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Álbum de imágenes '{{album.title}}'</h2>
+    {{#if images.length}}
+    <div class="row g-4">
+        {{#each images}}
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <a href="/images/{{this.id}}">
+                    <img src="/{{this.url}}" alt="{{this.title}}" class="card-img-top img-fluid rounded">
+                </a>
+                <div class="card-body text-center d-flex flex-column justify-content-between">
+                    <h5 class="card-title">{{this.title}}</h5>
+                    <p class="card-text">{{this.description}}</p>
+                    {{#if (compare this.featured 0)}}
+                    <form action="/images/share/{{this.id}}" method="post">
+                        <input type="hidden" name="id_album" value="{{../albumId}}">
+                        <button type="submit" class="btn btn-primary w-100">Compartir foto con tus seguidores</button>
+                    </form>
+                    {{else}}
+                    <p class="text-muted">Esta imagen se comparte con tus seguidores</p>
+                    {{/if}}
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#{{this.id}}">
+                        Agregar un tag
+                    </button>
+                    <div class="modal fade" id="{{this.id}}" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h4 class="modal-title fs-5">Agregar tag</h4>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form action="/tags/{{this.id}}" method="post">
+                                        <div class="mb-3">
+                                            <input type="hidden" name="album" value="{{../album.id}}" />
+                                            <label for="tag" class="form-label">Tag</label>
+                                            <input type="text" name="tag" class="form-control" />
+                                        </div>
+                                        <div class="col-auto">
+                                            <button type="submit" class="btn btn-primary mb-3">Agregar</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="/images/delete/{{this.id}}" class="btn btn-danger w-100 mt-2">Borrar</a>
+                </div>
+            </div>
+        </div>
+        {{/each}}
+    </div>
+    {{else}}
+    <p class="text-muted text-center">No hay imágenes en este álbum.</p>
+    <button class="btn btn-danger"><a class='white' href="/images">Sube una imagen</a></button>
+    {{/if}}
+</div>
+<button
+    class="btn btn-danger position-fixed bottom-0 end-0 m-4 shadow rounded-circle d-flex align-items-center justify-content-center"
+    style="width: 60px; height: 60px; z-index: 1050;" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNotif">
+    <span class="fs-5 fw-bold" id="counter"></span>
+</button>
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNotif" aria-labelledby="offcanvasNotifLabel">
+    <div class="offcanvas-header">
+        <h3>Notificaciones</h3>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <ul class="list-group" id="commentsContainer">
+        </ul>
+        <ul class="list-group" id="friendsContainer">
+        </ul>
+    </div>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/websocket.js"></script>

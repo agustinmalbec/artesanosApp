@@ -1,0 +1,51 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h2 class="text-center mb-4">Cargar imagen</h2>
+            <form method="POST" action="/images" enctype="multipart/form-data"
+                class="p-4 border rounded shadow-sm bg-light">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Título</label>
+                    <input type="text" class="form-control" id="title" name="title" required />
+                </div>
+                <div class="mb-3">
+                    <label for="description" class="form-label">Descripción</label>
+                    <input type="text" class="form-control" id="description" name="description" required />
+                </div>
+                <div class="mb-3">
+                    <label for="albumId" class="form-label">Álbum</label>
+                    <select name="albumId" id="albumId" class="form-select">
+                        {{#each albums}}
+                        <option value="{{this.id}}">{{this.title}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="url" class="form-label">Imagen</label>
+                    <input type="file" class="form-control" id="url" name="url" required />
+                </div>
+                <input type="hidden" name="id_user" value="{{userId}}">
+                <button type="submit" class="btn btn-primary w-100">Subir imagen</button>
+            </form>
+        </div>
+    </div>
+</div>
+<button
+    class="btn btn-danger position-fixed bottom-0 end-0 m-4 shadow rounded-circle d-flex align-items-center justify-content-center"
+    style="width: 60px; height: 60px; z-index: 1050;" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNotif">
+    <span class="fs-5 fw-bold" id="counter"></span>
+</button>
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNotif" aria-labelledby="offcanvasNotifLabel">
+    <div class="offcanvas-header">
+        <h3>Notificaciones</h3>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <ul class="list-group" id="commentsContainer">
+        </ul>
+        <ul class="list-group" id="friendsContainer">
+        </ul>
+    </div>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/websocket.js"></script>

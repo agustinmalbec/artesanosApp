@@ -1,0 +1,66 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg p-4 bg-light">
+                <h2 class="text-center mb-4">Imagen</h2>
+                <img src="/{{image.url}}" alt="imagen" class="img-fluid rounded shadow">
+                <p class="text-center mt-3">{{image.description}}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4">
+                <h3 class="text-center mb-3">Comentarios</h3>
+                {{#if comments.length}}
+                <ul class="list-group">
+                    {{#each comments}}
+                    <li class="list-group-item">
+                        <img src="/{{this.avatar}}" alt="Avatar" class="rounded-circle" width="40" height="40">
+                        <strong>{{this.name}}</strong>: {{this.comment}}
+                    </li>
+                    {{/each}}
+                </ul>
+                {{else}}
+                <p class="text-muted text-center">No hay comentarios en esta imagen.</p>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4">
+                <h3 class="text-center mb-3">Agregar Comentario</h3>
+                <form method="POST" action="/notifications/comment/{{image.id_user}}">
+                    <input type="hidden" name="id_image" value="{{image.id}}">
+                    <div class="mb-3">
+                        <textarea class="form-control" id="comment" name="comment"
+                            placeholder="Escribí un comentario..." rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Agregar Comentario</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<button
+    class="btn btn-danger position-fixed bottom-0 end-0 m-4 shadow rounded-circle d-flex align-items-center justify-content-center"
+    style="width: 60px; height: 60px; z-index: 1050;" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNotif">
+    <span class="fs-5 fw-bold" id="counter"></span>
+</button>
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNotif" aria-labelledby="offcanvasNotifLabel">
+    <div class="offcanvas-header">
+        <h3>Notificaciones</h3>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <ul class="list-group" id="commentsContainer">
+        </ul>
+        <ul class="list-group" id="friendsContainer">
+        </ul>
+    </div>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/websocket.js"></script>

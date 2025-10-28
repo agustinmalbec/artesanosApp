@@ -1,0 +1,157 @@
+<div class="container mt-5">
+    <div class="row">
+        <div class="card shadow-sm p-4 mb-4">
+            <div class="row g-3 align-items-center">
+                <!-- Avatar a la izquierda -->
+                <div class="col-md-4 text-center">
+                    <img src="/{{user.avatar}}" alt="Avatar de {{user.username}}"
+                        class="img-fluid rounded-circle border border-3 border-primary mb-3" style="max-width: 150px;">
+                    <h5 class="mt-2">{{user.username}}</h5>
+                </div>
+                <div class="col-md-8">
+                    <h2 class="mb-3 text-primary">{{title}}</h2>
+                    <p class="mb-1"><strong>Nombre:</strong> {{user.first_name}} {{user.last_name}}</p>
+                    <p class="mb-1"><strong>Email:</strong> {{user.email}}</p>
+                    <p class="mb-1"><strong>Fecha de nacimiento:</strong> {{user.birthdate}}</p>
+                    <p class="mb-1"><strong>Provincia:</strong> {{user.province}}</p>
+                    {{#if (compare user.gender 'male') }}
+                    <p class="mb-1"><strong>Genero:</strong> Masculino</p>
+                    {{else}}
+                    <p class="mb-1"><strong>Genero:</strong> Femenino</p>
+                    {{/if}}
+                    <div class="card mt-4">
+                        <div class="card-header text-secondary fw-bold">
+                            Estadísticas del perfil
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">📸 Cantidad de imágenes: {{stats.images}}</li>
+                            <li class="list-group-item">🗂️ Cantidad de álbumes: {{stats.albums}}</li>
+                            <li class="list-group-item">💬 Comentarios en tus fotos: {{stats.comments}}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer text-end mt-3">
+                <button type="button" class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#{{user.id}}">
+                    Editar perfil
+                </button>
+                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#pass{{user.id}}">
+                    Cambiar contraseña
+                </button>
+            </div>
+        </div>
+
+        <div class="modal fade" id="{{user.id}}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title fs-5">Editar perfil</h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form method="POST" action="/users/update/{{user.id}}" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label for="first_name" class="form-label">Nombre</label>
+                                <input type="text" class="form-control" id="first_name" name="first_name" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="last_name" class="form-label">Apellido</label>
+                                <input type="text" class="form-control" id="last_name" name="last_name" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Nombre de usuario</label>
+                                <input type="text" class="form-control" id="username" name="username" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" name="email" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="birthdate" class="form-label">Fecha de nacimiento</label>
+                                <input type="date" class="form-control" id="birthdate" name="birthdate" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="gender" class="form-label">Género</label>
+                                <select name="gender" id="gender" class="form-select">
+                                    <option value="male">Hombre</option>
+                                    <option value="female">Mujer</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="province" class="form-label">Provincia</label>
+                                <input type="text" class="form-control" id="province" name="province">
+                            </div>
+                            <div class="mb-3">
+                                <label for="avatar" class="form-label">Avatar</label>
+                                <input type="file" class="form-control" id="avatar" name="avatar">
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Actualizar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="pass{{user.id}}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title fs-5">Cambiar contraseña</h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form action="/users/pass/{{user.id}}" method="post">
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Contraseña nueva</label>
+                                <input type="password" name="password" class="form-control" />
+                            </div>
+                            <div class="col-auto">
+                                <button type="submit" class="btn btn-primary mb-3">Confirmar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <h3>Mis amigos</h3>
+            {{#if friends.length}}
+            <ul class="list-group">
+                {{#each friends}}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-2">
+                        <img src="/{{this.avatar}}" alt="Avatar" class="rounded-circle" width="40" height="40">
+                        <span>{{this.amigo}}</span>
+                    </div>
+                    <form action="/friends/delete/{{this.id}}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                    </form>
+                </li>
+                {{/each}}
+            </ul>
+            {{else}}
+            <p class="text-muted">No tienes amigos.</p>
+            {{/if}}
+        </div>
+    </div>
+</div>
+<button
+    class="btn btn-danger position-fixed bottom-0 end-0 m-4 shadow rounded-circle d-flex align-items-center justify-content-center"
+    style="width: 60px; height: 60px; z-index: 1050;" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNotif">
+    <span class="fs-5 fw-bold" id="counter"></span>
+</button>
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNotif" aria-labelledby="offcanvasNotifLabel">
+    <div class="offcanvas-header">
+        <h3>Notificaciones</h3>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <ul class="list-group" id="commentsContainer">
+        </ul>
+        <ul class="list-group" id="friendsContainer">
+        </ul>
+    </div>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/websocket.js"></script>

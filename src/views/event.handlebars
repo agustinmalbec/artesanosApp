@@ -1,0 +1,50 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg p-4 bg-light">
+                <h2 class="text-center mb-4">{{event.title}}</h2>
+                <p class="text-center mt-3">{{event.type}}</p>
+                <p class="text-center mt-3">Creado por: {{event.user}}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4">
+                <h3 class="text-center mb-3">Participantes</h3>
+                {{#if users.length}}
+                <ul class="list-group">
+                    {{#each users}}
+                    <li class="list-group-item">
+                        <img src="/{{this.avatar}}" alt="Avatar" class="rounded-circle" width="40" height="40">
+                        <strong>{{this.name}}</strong>
+                    </li>
+                    {{/each}}
+                </ul>
+                {{else}}
+                <p class="text-muted text-center">No hay comentarios en esta imagen.</p>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+</div>
+<button
+    class="btn btn-danger position-fixed bottom-0 end-0 m-4 shadow rounded-circle d-flex align-items-center justify-content-center"
+    style="width: 60px; height: 60px; z-index: 1050;" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNotif">
+    <span class="fs-5 fw-bold" id="counter"></span>
+</button>
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNotif" aria-labelledby="offcanvasNotifLabel">
+    <div class="offcanvas-header">
+        <h3>Notificaciones</h3>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <ul class="list-group" id="commentsContainer">
+        </ul>
+        <ul class="list-group" id="friendsContainer">
+        </ul>
+    </div>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/websocket.js"></script>
